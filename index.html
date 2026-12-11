@@ -79,7 +79,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 0 40px 60px;
+      padding: 0 40px 48px;
       position: relative;
       overflow: hidden;
     }
@@ -157,7 +157,7 @@
 
     /* ── SECTION WRAPPER ────────────────── */
     section {
-      padding: 80px 40px;
+      padding: 56px 40px;
     }
 
     .section-eyebrow {
@@ -169,7 +169,7 @@
       letter-spacing: .15em;
       text-transform: uppercase;
       color: var(--sub);
-      margin-bottom: 48px;
+      margin-bottom: 28px;
     }
     .section-eyebrow::before {
       content: '';
@@ -459,11 +459,11 @@
   <section class="hero">
     <div class="hero-bg-text">Cloud<br>Dev<br>Ops</div>
 
-    <!-- Photo — positioned right, like Parnian -->
+    <!-- Photo -->
     <div style="
       position:absolute;
       right:0; top:0; bottom:0;
-      width:45%;
+      width:50%;
       overflow:hidden;
       pointer-events:none;
     ">
@@ -472,22 +472,14 @@
           width:100%;
           height:100%;
           object-fit:cover;
-          object-position:30% top;
+          object-position:15% top;
           opacity:0.35;
           mix-blend-mode:multiply;
           filter:grayscale(15%) contrast(1.05);
         "
       />
-      <!-- fade left edge -->
-      <div style="
-        position:absolute;inset:0;
-        background:linear-gradient(to right, var(--bg) 0%, rgba(237,234,228,0.5) 30%, transparent 60%);
-      "></div>
-      <!-- fade bottom edge -->
-      <div style="
-        position:absolute;inset:0;
-        background:linear-gradient(to top, var(--bg) 0%, transparent 25%);
-      "></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to right, var(--bg) 0%, rgba(237,234,228,0.4) 25%, transparent 55%);"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top, var(--bg) 0%, transparent 20%);"></div>
     </div>
 
     <div class="hero-eyebrow">Hola, soy</div>
