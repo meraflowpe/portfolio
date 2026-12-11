@@ -459,6 +459,32 @@
   <section class="hero">
     <div class="hero-bg-text">Cloud<br>Dev<br>Ops</div>
 
+    <!-- Photo — positioned right, like Parnian -->
+    <div style="
+      position:absolute;
+      right:0; top:0; bottom:0;
+      width:38%;
+      overflow:hidden;
+      pointer-events:none;
+    ">
+      <img src="photo.png" alt="Walter Espinoza"
+        style="
+          width:100%;
+          height:100%;
+          object-fit:cover;
+          object-position:center top;
+          opacity:0.18;
+          mix-blend-mode:multiply;
+          filter:grayscale(30%);
+        "
+      />
+      <!-- fade left edge -->
+      <div style="
+        position:absolute;inset:0;
+        background:linear-gradient(to right, var(--bg) 0%, transparent 35%);
+      "></div>
+    </div>
+
     <div class="hero-eyebrow">Hola, soy</div>
 
     <h1 class="hero-name">
@@ -558,43 +584,45 @@
 
     <div class="bento stagger">
 
-      <!-- ROL ACTUAL -->
+      <!-- ROL ACTUAL — EVOL -->
       <div class="card dark c-6 reveal">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:10px">
           <div class="clabel" style="margin-bottom:0">Rol actual</div>
-          <span style="font-size:10px;font-weight:600;letter-spacing:.06em;color:#6ee7b7;background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.2);border-radius:999px;padding:4px 12px">Jun 2025 — presente</span>
+          <span style="font-size:10px;font-weight:600;letter-spacing:.06em;color:#6ee7b7;background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.2);border-radius:999px;padding:4px 12px">Mar 2026 — presente</span>
         </div>
-        <div style="font-size:24px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px">Cloud Engineer</div>
-        <div style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:18px">Amber Cloud</div>
+        <div style="font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px">Software Engineer Cloud Senior</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:4px">Lider Tecnico</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.25);margin-bottom:18px">EVOL · TS Net S.A. · Sector Banca</div>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:20px">
-          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65">Diseno y automatizacion de pipelines CI/CD con CodePipeline, CodeBuild y CodeCommit + GitHub.</p>
-          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65">Contenedores en ECR, orquestacion en ECS. RDS (Oracle, MySQL) con alta disponibilidad.</p>
-          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65">Red AWS: WAF, CloudFront, Route 53, ALB. Grafana para monitoreo de metricas de negocio.</p>
+          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65"><span style="color:rgba(255,255,255,.5);font-weight:500">Arquitectura:</span> Diseno de soluciones en AWS, pruebas de concepto y definicion de metodos tecnicos para nuevas asignaciones.</p>
+          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65"><span style="color:rgba(255,255,255,.5);font-weight:500">Coordinacion:</span> CI/CD con GitHub, gestion con equipos Cloud y On-Premise, Active Directory, M365, Okta, ServiceNow y CA Service Desk.</p>
+          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65"><span style="color:rgba(255,255,255,.5);font-weight:500">Desarrollo:</span> Scripts Python para automatizacion y reportes, APIs con Postman y Bruno, monitoreo con Dynatrace y CloudWatch.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:5px">
-          <span class="pill hi">ECS</span><span class="pill hi">ECR</span>
-          <span class="pill hi">CodePipeline</span><span class="pill">RDS</span>
-          <span class="pill">Grafana</span><span class="pill">WAF</span>
+          <span class="pill hi">AWS</span><span class="pill hi">GitHub Actions</span>
+          <span class="pill hi">Python</span><span class="pill">Dynatrace</span>
+          <span class="pill">CloudWatch</span><span class="pill">Okta</span>
+          <span class="pill">ServiceNow</span>
         </div>
       </div>
 
-      <!-- ANTERIOR -->
+      <!-- AMBER CLOUD -->
       <div class="card c-6 reveal">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:10px">
           <div class="clabel" style="margin-bottom:0">Anterior</div>
-          <span style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace">Nov 2022 — Jun 2025</span>
+          <span style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace">Jun 2025 — Feb 2026</span>
         </div>
-        <div style="font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px">ISE Process System Engineer</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:18px">NTT DATA Peru</div>
+        <div style="font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px">Cloud Engineer</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Amber Cloud</div>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:20px">
-          <p style="font-size:13px;color:var(--sub);line-height:1.65">Incidentes cloud multi-tenant (N2). Estabilidad, seguridad y cumplimiento de SLA.</p>
-          <p style="font-size:13px;color:var(--sub);line-height:1.65">Stack: Linux, Windows, Nginx, IIS, Tomcat, MySQL, SQL Server en produccion.</p>
-          <p style="font-size:13px;color:var(--sub);line-height:1.65">Arquitecturas en AWS (ECS, Lambda) y Azure. Identidades con Key Vault y PIM.</p>
+          <p style="font-size:13px;color:var(--sub);line-height:1.65">Pipelines CI/CD con CodePipeline, CodeBuild y CodeCommit + GitHub.</p>
+          <p style="font-size:13px;color:var(--sub);line-height:1.65">Contenedores en ECR, orquestacion en ECS. RDS (Oracle, MySQL) con alta disponibilidad.</p>
+          <p style="font-size:13px;color:var(--sub);line-height:1.65">Red AWS: WAF, CloudFront, Route 53, ALB. Grafana para monitoreo de metricas de negocio.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:5px">
-          <span class="pill">Lambda</span><span class="pill">New Relic</span>
-          <span class="pill">Azure PIM</span><span class="pill">Key Vault</span>
-          <span class="pill">Bamboo</span>
+          <span class="pill">ECS</span><span class="pill">ECR</span>
+          <span class="pill">CodePipeline</span><span class="pill">RDS</span>
+          <span class="pill">Grafana</span><span class="pill">WAF</span>
         </div>
       </div>
 
@@ -626,7 +654,15 @@
 
       <!-- TRAYECTORIA -->
       <div class="card c-8 reveal">
-        <div class="clabel">Trayectoria</div>
+        <div class="clabel">Trayectoria completa</div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">Cloud Engineer</div><div class="ei-co">Amber Cloud</div></div><div class="ei-date">Jun 2025 — Feb 2026</div></div>
+          <div class="ei-desc">Pipelines CI/CD con CodePipeline y CodeBuild. ECS/ECR para contenedores. RDS, WAF, CloudFront, Route 53. Grafana para observabilidad.</div>
+        </div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">ISE Process System Engineer</div><div class="ei-co">NTT DATA Peru</div></div><div class="ei-date">Nov 2022 — Jun 2025</div></div>
+          <div class="ei-desc">Incidentes cloud multi-tenant (N2). Stack: Linux, Windows, Nginx, IIS, MySQL, SQL Server. AWS (ECS, Lambda) y Azure. Key Vault, PIM y New Relic.</div>
+        </div>
         <div class="ei">
           <div class="ei-top"><div><div class="ei-role">Analista de Infraestructura</div><div class="ei-co">Grupo RPP</div></div><div class="ei-date">Ago 2021 — Nov 2022</div></div>
           <div class="ei-desc">Multi-Cloud (AWS + Azure) para rpp.pe. Auto Scaling, CloudFront, CI/CD con Jenkins y GitLab. Serverless en Lambda y Azure Functions. New Relic y Datadog.</div>
