@@ -5,38 +5,188 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Walter Espinoza — Cloud & DevOps Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #0f0f0f;
-      --c1:      #161616;
-      --c2:      #1c1c1c;
-      --c3:      #222;
-      --border:  rgba(255,255,255,0.06);
-      --border2: rgba(255,255,255,0.1);
-      --text:    #f0f0f0;
-      --sub:     #888;
-      --muted:   #555;
-      --accent:  #7c3aed;
-      --accent2: #a78bfa;
-      --teal:    #2dd4bf;
-      --r:       20px;
+      --bg:      #edeae4;
+      --bg2:     #e6e2db;
+      --card:    #e8e4de;
+      --card2:   #dedad3;
+      --dark:    #1a1917;
+      --text:    #2c2a27;
+      --sub:     #7a7570;
+      --muted:   #b0aba4;
+      --accent:  #e85d26;
+      --border:  rgba(0,0,0,0.07);
+      --r:       16px;
     }
 
-    html { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
-    body { min-height: 100vh; padding: 20px; }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
 
-    /* ── GRID ─────────────────────────── */
-    .grid {
-      max-width: 1100px;
-      margin: 0 auto;
+    /* ── NAV ────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(237,234,228,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--sub);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ───────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      right: -20px;
+      transform: translateY(-55%);
+      font-size: clamp(80px, 14vw, 180px);
+      font-weight: 700;
+      line-height: .9;
+      color: rgba(0,0,0,0.045);
+      letter-spacing: -.04em;
+      text-align: right;
+      pointer-events: none;
+      user-select: none;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: .05em;
+      color: var(--sub);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .hero-name {
+      font-size: clamp(52px, 9vw, 110px);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: .95;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-name .accent-dot { color: var(--accent); }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--sub);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .hero-contacts a,
+    .hero-contacts span {
+      font-size: 12px;
+      color: var(--sub);
+      letter-spacing: .02em;
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hero-contacts a:hover { color: var(--text); }
+
+    /* ── SECTION WRAPPER ────────────────── */
+    section {
+      padding: 80px 40px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--sub);
+      margin-bottom: 48px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--muted);
+    }
+    .section-eyebrow .plus { color: var(--accent); font-size: 14px; }
+
+    /* ── BENTO GRID ─────────────────────── */
+    .bento {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 12px;
+      gap: 10px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
+
     .c-12 { grid-column: span 12; }
     .c-8  { grid-column: span 8; }
     .c-7  { grid-column: span 7; }
@@ -44,100 +194,220 @@
     .c-5  { grid-column: span 5; }
     .c-4  { grid-column: span 4; }
     .c-3  { grid-column: span 3; }
-    .c-2  { grid-column: span 2; }
 
-    /* ── CARD ─────────────────────────── */
+    /* ── CARD ───────────────────────────── */
     .card {
-      background: var(--c1);
-      border: 1px solid var(--border);
+      background: var(--card);
       border-radius: var(--r);
-      padding: 24px;
+      padding: 28px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.3s cubic-bezier(.34,1.56,.64,1),
-                  border-color 0.3s ease,
-                  box-shadow 0.3s ease;
-      cursor: default;
+      transition: transform .3s cubic-bezier(.34,1.4,.64,1), box-shadow .3s ease;
     }
     .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border2);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+    .card.dark {
+      background: var(--dark);
+      color: #ede9e3;
+    }
+    .card.mid {
+      background: var(--card2);
+    }
+    .card.accent-card {
+      background: var(--accent);
+      color: #fff;
     }
 
-    /* Glow spots */
-    .card::before {
-      content: '';
-      position: absolute;
-      width: 200px; height: 200px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
-      top: -60px; right: -60px;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
-    .card:hover::before { opacity: 1.5; }
-
-    .card.teal::before {
-      background: radial-gradient(circle, rgba(45,212,191,0.1) 0%, transparent 70%);
-    }
-    .card.amber::before {
-      background: radial-gradient(circle, rgba(251,191,36,0.1) 0%, transparent 70%);
-    }
-    .card.blue::before {
-      background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
-    }
-    .card.green::before {
-      background: radial-gradient(circle, rgba(74,222,128,0.1) 0%, transparent 70%);
-    }
-
-    /* ── LABEL ────────────────────────── */
-    .label {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: .1em;
+    /* ── CARD LABEL ─────────────────────── */
+    .clabel {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .15em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
+    .card.dark .clabel  { color: rgba(255,255,255,.3); }
+    .card.accent-card .clabel { color: rgba(255,255,255,.65); }
 
-    /* ── PILL ─────────────────────────── */
+    /* ── STAT ───────────────────────────── */
+    .stat-n {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+    .stat-l {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .card.dark .stat-l  { color: rgba(255,255,255,.4); }
+
+    /* ── PILL ───────────────────────────── */
     .pill {
       display: inline-block;
       font-size: 11.5px;
-      font-weight: 500;
-      padding: 4px 11px;
+      font-weight: 400;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0,0,0,0.1);
       color: var(--sub);
-      background: rgba(255,255,255,0.03);
-      transition: all 0.2s;
+      transition: all .2s;
     }
-    .pill:hover { background: rgba(255,255,255,0.07); color: var(--text); border-color: var(--border2); }
+    .pill:hover { background: rgba(0,0,0,0.05); color: var(--text); }
     .pill.hi {
-      background: rgba(124,58,237,0.12);
-      border-color: rgba(124,58,237,0.3);
-      color: var(--accent2);
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #ede9e3;
     }
-    .pill.teal {
-      background: rgba(45,212,191,0.08);
-      border-color: rgba(45,212,191,0.25);
-      color: var(--teal);
+    .card.dark .pill {
+      border-color: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.5);
+    }
+    .card.dark .pill.hi {
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.9);
     }
 
-    /* ── STATUS DOT ───────────────────── */
-    .status {
+    /* ── EXPERIENCE ─────────────────────── */
+    .ei {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .ei:first-child { padding-top: 0; }
+    .ei:last-child  { border-bottom: none; padding-bottom: 0; }
+    .card.dark .ei  { border-bottom-color: rgba(255,255,255,.06); }
+
+    .ei-top  { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 2px; }
+    .ei-role { font-size: 13px; font-weight: 600; }
+    .ei-date { font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+    .ei-co   { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .ei-desc { font-size: 12.5px; color: var(--sub); line-height: 1.65; }
+    .card.dark .ei-role { color: #ede9e3; }
+    .card.dark .ei-date { color: rgba(255,255,255,.3); }
+    .card.dark .ei-co   { color: rgba(255,255,255,.35); }
+    .card.dark .ei-desc { color: rgba(255,255,255,.5); }
+
+    /* ── CERT ───────────────────────────── */
+    .ci {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: padding-left .2s;
+    }
+    .ci:hover { padding-left: 4px; }
+    .ci:first-child { padding-top: 0; }
+    .ci:last-child  { border-bottom: none; padding-bottom: 0; }
+    .ci-name   { font-size: 12.5px; font-weight: 500; }
+    .ci-issuer { font-size: 11px; color: var(--muted); }
+    .ci-badge  { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; letter-spacing: .04em; }
+    .ci-badge.aws   { background: rgba(232,93,38,.12); color: var(--accent); }
+    .ci-badge.azure { background: rgba(0,120,212,.1);  color: #0078d4; }
+    .ci-badge.gcp   { background: rgba(52,168,83,.1);  color: #34a853; }
+    .ci-badge.ms    { background: rgba(0,0,0,.07);     color: var(--sub); }
+
+    /* ── LANG BAR ───────────────────────── */
+    .lb { margin-bottom: 16px; }
+    .lb:last-child { margin-bottom: 0; }
+    .lb-top { display: flex; justify-content: space-between; margin-bottom: 7px; }
+    .lb-name { font-size: 13px; font-weight: 500; }
+    .lb-lvl  { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .lb-bar  { height: 2px; background: rgba(0,0,0,.1); border-radius: 99px; overflow: hidden; }
+    .lb-fill { height: 100%; border-radius: 99px; background: var(--text); }
+
+    /* ── CLOUD ROW ──────────────────────── */
+    .cloud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: padding-left .2s;
+    }
+    .cloud-row:hover { padding-left: 4px; }
+    .cloud-row:first-child { padding-top: 0; }
+    .cloud-row:last-child  { border-bottom: none; padding-bottom: 0; }
+    .cloud-name { font-size: 13px; font-weight: 600; }
+    .cloud-sub  { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* ── CTA BUTTON ─────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .btn-dark {
+      background: var(--dark);
+      color: #ede9e3;
+    }
+    .btn-dark:hover { background: #2d2b28; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid rgba(0,0,0,.12);
+    }
+    .btn-outline:hover { border-color: var(--text); color: var(--text); }
+
+    /* ── DIVIDER ────────────────────────── */
+    .div { height: 1px; background: rgba(0,0,0,0.07); margin: 20px 0; }
+
+    /* ── SCROLL ANIMATIONS ──────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* stagger children */
+    .stagger .card:nth-child(1)  { transition-delay: .05s; }
+    .stagger .card:nth-child(2)  { transition-delay: .10s; }
+    .stagger .card:nth-child(3)  { transition-delay: .15s; }
+    .stagger .card:nth-child(4)  { transition-delay: .20s; }
+    .stagger .card:nth-child(5)  { transition-delay: .25s; }
+    .stagger .card:nth-child(6)  { transition-delay: .30s; }
+    .stagger .card:nth-child(7)  { transition-delay: .35s; }
+    .stagger .card:nth-child(8)  { transition-delay: .40s; }
+    .stagger .card:nth-child(9)  { transition-delay: .45s; }
+    .stagger .card:nth-child(10) { transition-delay: .50s; }
+    .stagger .card:nth-child(11) { transition-delay: .55s; }
+    .stagger .card:nth-child(12) { transition-delay: .60s; }
+    .stagger .card:nth-child(13) { transition-delay: .65s; }
+
+    /* ── STATUS ─────────────────────────── */
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #4ade80;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: #2d6a4f;
+      background: #d8f3dc;
+      border-radius: 999px;
+      padding: 5px 13px 5px 10px;
     }
     .status-dot {
-      width: 8px; height: 8px;
+      width: 7px; height: 7px;
       border-radius: 50%;
-      background: #4ade80;
+      background: #40916c;
       position: relative;
     }
     .status-dot::after {
@@ -145,460 +415,335 @@
       position: absolute;
       inset: -3px;
       border-radius: 50%;
-      background: rgba(74,222,128,0.3);
-      animation: ripple 2s ease-out infinite;
+      background: rgba(64,145,108,.3);
+      animation: pulse 2s ease-in-out infinite;
     }
-    @keyframes ripple {
-      0%   { transform: scale(.6); opacity: 1; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
-
-    /* ── STAT ─────────────────────────── */
-    .stat-n {
-      font-size: 54px;
-      font-weight: 900;
-      letter-spacing: -.05em;
-      line-height: 1;
-      background: linear-gradient(135deg, #fff 30%, var(--sub) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .stat-n.purple {
-      background: linear-gradient(135deg, var(--accent2) 0%, #c084fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .stat-n.teal {
-      background: linear-gradient(135deg, var(--teal) 0%, #67e8f9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 7px;
-      line-height: 1.5;
+    @keyframes pulse {
+      0%,100% { transform: scale(.7); opacity: 1; }
+      50%      { transform: scale(1.6); opacity: 0; }
     }
 
-    /* ── EXP ITEM ─────────────────────── */
-    .ei {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-    }
-    .ei:first-child { padding-top: 0; }
-    .ei:last-child  { border-bottom: none; padding-bottom: 0; }
-    .ei-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 2px; }
-    .ei-role { font-size: 13px; font-weight: 600; }
-    .ei-date { font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
-    .ei-co   { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    .ei-desc { font-size: 12.5px; color: var(--sub); line-height: 1.65; }
-
-    /* ── CERT ITEM ────────────────────── */
-    .ci {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.04);
-      margin-bottom: 6px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .ci:last-child { margin-bottom: 0; }
-    .ci:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
-    .ci-name   { font-size: 12.5px; font-weight: 500; }
-    .ci-issuer { font-size: 11px; color: var(--muted); }
-    .ci-badge  {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-      flex-shrink: 0;
-      letter-spacing: .03em;
-    }
-    .ci-badge.aws   { background: rgba(251,191,36,.12); color: #fbbf24; border: 1px solid rgba(251,191,36,.2); }
-    .ci-badge.azure { background: rgba(59,130,246,.12); color: #60a5fa; border: 1px solid rgba(59,130,246,.2); }
-    .ci-badge.gcp   { background: rgba(74,222,128,.1);  color: #4ade80; border: 1px solid rgba(74,222,128,.2); }
-    .ci-badge.ms    { background: rgba(255,255,255,.06); color: #aaa;    border: 1px solid rgba(255,255,255,.1); }
-
-    /* ── LANG BAR ─────────────────────── */
-    .lb { margin-bottom: 14px; }
-    .lb:last-child { margin-bottom: 0; }
-    .lb-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .lb-name { font-size: 13px; font-weight: 500; }
-    .lb-lvl  { font-size: 12px; color: var(--accent2); font-weight: 600; }
-    .lb-bar  { height: 3px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
-    .lb-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.5s ease; }
-
-    /* ── CLOUD CARD ───────────────────── */
-    .cloud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.05);
-      background: rgba(255,255,255,0.02);
-      margin-bottom: 8px;
-      transition: all 0.2s;
-    }
-    .cloud:last-child { margin-bottom: 0; }
-    .cloud:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); transform: translateX(3px); }
-    .cloud-name { font-size: 13.5px; font-weight: 600; }
-    .cloud-sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .cloud-tag  { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
-    .cloud-tag.aws   { background: rgba(251,191,36,.12); color: #fbbf24; }
-    .cloud-tag.azure { background: rgba(59,130,246,.12); color: #60a5fa; }
-    .cloud-tag.gcp   { background: rgba(74,222,128,.1);  color: #4ade80; }
-
-    /* ── CONTACT LINK ─────────────────── */
-    .clink {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13px;
-      color: var(--sub);
-      padding: 3px 0;
-      transition: color 0.2s, gap 0.2s;
-    }
-    .clink:hover { color: var(--text); gap: 11px; }
-
-    /* ── BUTTON ───────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-    .btn-p {
-      background: linear-gradient(135deg, var(--accent), #9333ea);
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
-    }
-    .btn-p:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.5); }
-    .btn-s {
-      background: rgba(255,255,255,0.05);
-      color: var(--sub);
-      border: 1px solid var(--border);
-    }
-    .btn-s:hover { background: rgba(255,255,255,0.08); color: var(--text); border-color: var(--border2); }
-
-    /* ── DIVIDER ──────────────────────── */
-    .div { height: 1px; background: rgba(255,255,255,0.05); margin: 18px 0; }
-
-    /* ── ENTER ANIMATIONS ─────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .card { animation: fadeUp 0.5s ease both; }
-    .card:nth-child(1)  { animation-delay: 0.04s; }
-    .card:nth-child(2)  { animation-delay: 0.08s; }
-    .card:nth-child(3)  { animation-delay: 0.12s; }
-    .card:nth-child(4)  { animation-delay: 0.16s; }
-    .card:nth-child(5)  { animation-delay: 0.20s; }
-    .card:nth-child(6)  { animation-delay: 0.24s; }
-    .card:nth-child(7)  { animation-delay: 0.28s; }
-    .card:nth-child(8)  { animation-delay: 0.32s; }
-    .card:nth-child(9)  { animation-delay: 0.36s; }
-    .card:nth-child(10) { animation-delay: 0.40s; }
-    .card:nth-child(11) { animation-delay: 0.44s; }
-    .card:nth-child(12) { animation-delay: 0.48s; }
-    .card:nth-child(13) { animation-delay: 0.52s; }
-    .card:nth-child(14) { animation-delay: 0.56s; }
-
-    /* ── RESPONSIVE ───────────────────── */
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: repeat(6, 1fr); }
-      .c-8,.c-7,.c-5,.c-4,.c-3,.c-2 { grid-column: span 6; }
+    /* ── RESPONSIVE ─────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 0 20px 50px; }
+      section { padding: 60px 20px; }
+      .bento { grid-template-columns: repeat(6, 1fr); }
+      .c-8,.c-7,.c-5,.c-4,.c-3 { grid-column: span 6; }
       .c-6,.c-12 { grid-column: span 6; }
     }
     @media (max-width: 540px) {
-      body { padding: 10px; }
-      .grid { grid-template-columns: 1fr; gap: 8px; }
-      .c-12,.c-8,.c-7,.c-6,.c-5,.c-4,.c-3,.c-2 { grid-column: span 1; }
-      .stat-n { font-size: 42px; }
+      .hero-name { font-size: 48px; }
+      .bento { grid-template-columns: 1fr; gap: 8px; }
+      .c-12,.c-8,.c-7,.c-6,.c-5,.c-4,.c-3 { grid-column: span 1; }
     }
 
-    /* ── SCROLLBAR ────────────────────── */
-    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--c3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
   </style>
 </head>
 <body>
-<div class="grid">
 
-  <!-- 1. HERO ─────────── 5 cols -->
-  <div class="card c-5" style="background: linear-gradient(145deg, #161616 0%, #1a1228 100%);">
-    <div class="status" style="margin-bottom: 20px">
-      <div class="status-dot"></div>
-      Open to work
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">WEH<span>+</span></div>
+    <div class="nav-links">
+      <a href="#experiencia">Experiencia</a>
+      <a href="#skills">Skills</a>
+      <a href="#contacto">Contacto</a>
     </div>
+  </nav>
 
-    <h1 style="font-size:38px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:12px">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">Cloud<br>Dev<br>Ops</div>
+
+    <div class="hero-eyebrow">Hola, soy</div>
+
+    <h1 class="hero-name">
       Walter<br>
-      <span style="background:linear-gradient(135deg,var(--accent2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Espinoza</span><br>
+      Espinoza<span class="accent-dot">+</span><br>
       Huaman
     </h1>
 
-    <p style="font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:22px">
-      Senior Cloud &amp; DevOps Engineer<br>
-      Santiago de Surco, Lima — Peru
-    </p>
-
-    <div class="div" style="margin-top:0"></div>
-
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <a href="mailto:waltereh412@gmail.com" class="clink">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        waltereh412@gmail.com
-      </a>
-      <span class="clink">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .18h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
-        933 311 132
-      </span>
-      <a href="https://linkedin.com/in/walterespinoza" target="_blank" class="clink">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        linkedin.com/in/walterespinoza
-      </a>
-    </div>
-  </div>
-
-  <!-- 2. SOBRE MI ────── 7 cols -->
-  <div class="card c-7">
-    <div class="label">Sobre mi</div>
-    <p style="font-size:15px;line-height:1.75;color:var(--sub);margin-bottom:20px">
-      8 anos transformando infraestructura heredada en arquitecturas cloud-native.
-      Certificado como <span style="color:var(--text);font-weight:600">AWS Solutions Architect</span> y
-      <span style="color:var(--text);font-weight:600">DevOps Engineer Professional</span>.
-      Especializado en migraciones complejas, CI/CD y observabilidad avanzada en entornos SaaS criticos.
-    </p>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">
-      <span class="pill hi">AWS</span>
-      <span class="pill hi">Azure</span>
-      <span class="pill hi">GCP</span>
-      <span class="pill hi">Terraform</span>
-      <span class="pill hi">Docker</span>
-      <span class="pill hi">ECS</span>
-      <span class="pill teal">CodePipeline</span>
-      <span class="pill teal">Jenkins</span>
-      <span class="pill teal">GitLab CI</span>
-      <span class="pill teal">GitHub Actions</span>
-      <span class="pill">Grafana</span>
-      <span class="pill">New Relic</span>
-      <span class="pill">Datadog</span>
-      <span class="pill">CloudWatch</span>
-      <span class="pill">Lambda</span>
-      <span class="pill">WAF</span>
-      <span class="pill">Route 53</span>
-      <span class="pill">CloudFront</span>
-    </div>
-  </div>
-
-  <!-- 3. STAT ─────────── 3 cols -->
-  <div class="card c-3 purple" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:130px">
-    <div class="stat-n purple">8+</div>
-    <div class="stat-lbl">anos de<br>experiencia</div>
-  </div>
-
-  <!-- 4. STAT ─────────── 3 cols -->
-  <div class="card c-3 teal" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:130px">
-    <div class="stat-n teal">7</div>
-    <div class="stat-lbl">certificaciones<br>activas</div>
-  </div>
-
-  <!-- 5. STAT ─────────── 3 cols -->
-  <div class="card c-3" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:130px">
-    <div class="stat-n">3</div>
-    <div class="stat-lbl">clouds<br>AWS / Azure / GCP</div>
-  </div>
-
-  <!-- 6. STAT ─────────── 3 cols -->
-  <div class="card c-3 amber" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:130px">
-    <div class="stat-n" style="background:linear-gradient(135deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent">12+</div>
-    <div class="stat-lbl">anos en<br>infraestructura</div>
-  </div>
-
-  <!-- 7. ROL ACTUAL ───── 6 cols -->
-  <div class="card c-6 green" style="background:linear-gradient(145deg,#161616,#0f1f18)">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
-      <div class="label" style="margin-bottom:0">Rol actual</div>
-      <span style="font-size:11px;font-weight:600;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.18);border-radius:999px;padding:3px 10px">Jun 2025 — presente</span>
-    </div>
-    <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px">Cloud Engineer</div>
-    <div style="font-size:13px;color:var(--teal);font-weight:500;margin-bottom:16px">Amber Cloud</div>
-    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
-      <p style="font-size:13px;color:var(--sub);line-height:1.6">Diseno y automatizacion de pipelines CI/CD con CodePipeline, CodeBuild y CodeCommit + GitHub.</p>
-      <p style="font-size:13px;color:var(--sub);line-height:1.6">Contenedores en ECR, orquestacion en ECS. RDS (Oracle, MySQL) con alta disponibilidad.</p>
-      <p style="font-size:13px;color:var(--sub);line-height:1.6">Red AWS: WAF, CloudFront, Route 53, ALB. Grafana para monitoreo de metricas de negocio.</p>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:5px">
-      <span class="pill teal">ECS</span><span class="pill teal">ECR</span>
-      <span class="pill teal">CodePipeline</span><span class="pill teal">RDS</span>
-      <span class="pill teal">Grafana</span><span class="pill teal">WAF</span>
-    </div>
-  </div>
-
-  <!-- 8. ANTERIOR ──────── 6 cols -->
-  <div class="card c-6">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
-      <div class="label" style="margin-bottom:0">Anterior</div>
-      <span style="font-size:11px;color:var(--muted)">Nov 2022 — Jun 2025</span>
-    </div>
-    <div style="font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px">ISE Process System Engineer</div>
-    <div style="font-size:13px;color:var(--sub);margin-bottom:16px">NTT DATA Peru</div>
-    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
-      <p style="font-size:13px;color:var(--sub);line-height:1.6">Incidentes cloud multi-tenant (N2). Estabilidad, seguridad y cumplimiento de SLA.</p>
-      <p style="font-size:13px;color:var(--sub);line-height:1.6">Stack: Linux, Windows, Nginx, IIS, Tomcat, MySQL, SQL Server en produccion.</p>
-      <p style="font-size:13px;color:var(--sub);line-height:1.6">Arquitecturas en AWS (ECS, Lambda) y Azure. Identidades con Key Vault y PIM.</p>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:5px">
-      <span class="pill">Lambda</span><span class="pill">New Relic</span>
-      <span class="pill">Azure PIM</span><span class="pill">Key Vault</span>
-      <span class="pill">Bamboo</span><span class="pill">Bitbucket</span>
-    </div>
-  </div>
-
-  <!-- 9. MULTI-CLOUD ───── 4 cols -->
-  <div class="card c-4 blue" style="display:flex;flex-direction:column;justify-content:space-between">
-    <div class="label">Multi-Cloud</div>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around">
-      <div class="cloud">
-        <div>
-          <div class="cloud-name">Amazon Web Services</div>
-          <div class="cloud-sub">Principal · 3 certificaciones</div>
-          <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
-            <span class="pill" style="font-size:11px;padding:2px 7px">Solutions Architect</span>
-            <span class="pill" style="font-size:11px;padding:2px 7px">DevOps Pro</span>
-            <span class="pill" style="font-size:11px;padding:2px 7px">Practitioner</span>
-          </div>
+    <div class="hero-row">
+      <div>
+        <div class="hero-title">
+          Senior Cloud &amp; DevOps Engineer.<br>
+          8 anos construyendo infraestructura que escala.<br>
+          Lima, Peru.
         </div>
-        <span class="cloud-tag aws">3 certs</span>
-      </div>
-      <div class="cloud">
-        <div>
-          <div class="cloud-name">Microsoft Azure</div>
-          <div class="cloud-sub">AZ-104 · AD/PIM · Key Vault</div>
-          <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
-            <span class="pill" style="font-size:11px;padding:2px 7px">AZ-104</span>
-            <span class="pill" style="font-size:11px;padding:2px 7px">Azure AD</span>
-            <span class="pill" style="font-size:11px;padding:2px 7px">Key Vault</span>
-          </div>
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="status-pill"><span class="status-dot"></span>Open to work</span>
+          <a href="mailto:waltereh412@gmail.com" class="btn btn-dark">Contactar</a>
+          <a href="https://linkedin.com/in/walterespinoza" target="_blank" class="btn btn-outline">LinkedIn</a>
         </div>
-        <span class="cloud-tag azure">AZ-104</span>
       </div>
-      <div class="cloud">
-        <div>
-          <div class="cloud-name">Google Cloud</div>
-          <div class="cloud-sub">Associate Cloud Engineer</div>
-          <div style="margin-top:8px;display:flex;gap:4px">
-            <span class="pill" style="font-size:11px;padding:2px 7px">ACE certified</span>
-          </div>
+      <div class="hero-contacts">
+        <a href="mailto:waltereh412@gmail.com">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          waltereh412@gmail.com
+        </a>
+        <span>
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .18h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          933 311 132
+        </span>
+        <span>Santiago de Surco, Lima</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN + SUMMARY -->
+  <section id="experiencia" style="padding-top:0">
+    <div class="section-eyebrow"><span class="plus">+</span> In Summary</div>
+
+    <div class="bento stagger">
+
+      <!-- ABOUT dark card -->
+      <div class="card dark c-7 reveal">
+        <div class="clabel">Sobre mi</div>
+        <p style="font-size:16px;line-height:1.75;color:rgba(237,233,227,.75);margin-bottom:24px">
+          8 anos transformando infraestructura heredada en arquitecturas
+          cloud-native. Certificado como
+          <span style="color:#ede9e3;font-weight:600">AWS Solutions Architect</span> y
+          <span style="color:#ede9e3;font-weight:600">DevOps Engineer Professional</span>.
+          Especializado en migraciones complejas, CI/CD y observabilidad
+          avanzada en entornos SaaS criticos.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="pill hi">AWS</span>
+          <span class="pill hi">Azure</span>
+          <span class="pill hi">GCP</span>
+          <span class="pill hi">Terraform</span>
+          <span class="pill hi">Docker</span>
+          <span class="pill hi">ECS</span>
+          <span class="pill">CodePipeline</span>
+          <span class="pill">Jenkins</span>
+          <span class="pill">GitLab CI</span>
+          <span class="pill">GitHub Actions</span>
+          <span class="pill">Grafana</span>
+          <span class="pill">New Relic</span>
+          <span class="pill">Lambda</span>
+          <span class="pill">CloudFront</span>
         </div>
-        <span class="cloud-tag gcp">ACE</span>
+      </div>
+
+      <!-- STATS column -->
+      <div class="c-5" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="card reveal">
+          <div class="stat-n">8<span style="color:var(--accent)">+</span></div>
+          <div class="stat-l">anos de<br>experiencia</div>
+        </div>
+        <div class="card mid reveal">
+          <div class="stat-n">7</div>
+          <div class="stat-l">certificaciones<br>activas</div>
+        </div>
+        <div class="card mid reveal">
+          <div class="stat-n">3</div>
+          <div class="stat-l">clouds<br>AWS / Azure / GCP</div>
+        </div>
+        <div class="card reveal" style="background:var(--accent)">
+          <div class="stat-n" style="color:#fff">12<span style="opacity:.7">+</span></div>
+          <div class="stat-l" style="color:rgba(255,255,255,.65)">anos en<br>infraestructura</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section style="padding-top:40px">
+    <div class="section-eyebrow"><span class="plus">+</span> Experiencia</div>
+
+    <div class="bento stagger">
+
+      <!-- ROL ACTUAL -->
+      <div class="card dark c-6 reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+          <div class="clabel" style="margin-bottom:0">Rol actual</div>
+          <span style="font-size:10px;font-weight:600;letter-spacing:.06em;color:#6ee7b7;background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.2);border-radius:999px;padding:4px 12px">Jun 2025 — presente</span>
+        </div>
+        <div style="font-size:24px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px">Cloud Engineer</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:18px">Amber Cloud</div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:20px">
+          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65">Diseno y automatizacion de pipelines CI/CD con CodePipeline, CodeBuild y CodeCommit + GitHub.</p>
+          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65">Contenedores en ECR, orquestacion en ECS. RDS (Oracle, MySQL) con alta disponibilidad.</p>
+          <p style="font-size:13px;color:rgba(237,233,227,.55);line-height:1.65">Red AWS: WAF, CloudFront, Route 53, ALB. Grafana para monitoreo de metricas de negocio.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="pill hi">ECS</span><span class="pill hi">ECR</span>
+          <span class="pill hi">CodePipeline</span><span class="pill">RDS</span>
+          <span class="pill">Grafana</span><span class="pill">WAF</span>
+        </div>
+      </div>
+
+      <!-- ANTERIOR -->
+      <div class="card c-6 reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+          <div class="clabel" style="margin-bottom:0">Anterior</div>
+          <span style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace">Nov 2022 — Jun 2025</span>
+        </div>
+        <div style="font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px">ISE Process System Engineer</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:18px">NTT DATA Peru</div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:20px">
+          <p style="font-size:13px;color:var(--sub);line-height:1.65">Incidentes cloud multi-tenant (N2). Estabilidad, seguridad y cumplimiento de SLA.</p>
+          <p style="font-size:13px;color:var(--sub);line-height:1.65">Stack: Linux, Windows, Nginx, IIS, Tomcat, MySQL, SQL Server en produccion.</p>
+          <p style="font-size:13px;color:var(--sub);line-height:1.65">Arquitecturas en AWS (ECS, Lambda) y Azure. Identidades con Key Vault y PIM.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="pill">Lambda</span><span class="pill">New Relic</span>
+          <span class="pill">Azure PIM</span><span class="pill">Key Vault</span>
+          <span class="pill">Bamboo</span>
+        </div>
+      </div>
+
+      <!-- MULTI-CLOUD -->
+      <div class="card c-4 reveal">
+        <div class="clabel">Multi-Cloud</div>
+        <div class="cloud-row">
+          <div>
+            <div class="cloud-name">Amazon Web Services</div>
+            <div class="cloud-sub">3 certificaciones</div>
+          </div>
+          <span class="ci-badge aws">3 certs</span>
+        </div>
+        <div class="cloud-row">
+          <div>
+            <div class="cloud-name">Microsoft Azure</div>
+            <div class="cloud-sub">AZ-104 · AD/PIM · Key Vault</div>
+          </div>
+          <span class="ci-badge azure">AZ-104</span>
+        </div>
+        <div class="cloud-row">
+          <div>
+            <div class="cloud-name">Google Cloud</div>
+            <div class="cloud-sub">Associate Cloud Engineer</div>
+          </div>
+          <span class="ci-badge gcp">ACE</span>
+        </div>
+      </div>
+
+      <!-- TRAYECTORIA -->
+      <div class="card c-8 reveal">
+        <div class="clabel">Trayectoria</div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">Analista de Infraestructura</div><div class="ei-co">Grupo RPP</div></div><div class="ei-date">Ago 2021 — Nov 2022</div></div>
+          <div class="ei-desc">Multi-Cloud (AWS + Azure) para rpp.pe. Auto Scaling, CloudFront, CI/CD con Jenkins y GitLab. Serverless en Lambda y Azure Functions. New Relic y Datadog.</div>
+        </div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">Administrador de DataCenter</div><div class="ei-co">Grupo RPP</div></div><div class="ei-date">Jul 2018 — Ago 2021</div></div>
+          <div class="ei-desc">Entornos Microsoft y Linux on-premise y en nube. Active Directory, DNS, DHCP, M365. VMware ESXi, PRTG, Nagios y Datadog 24/7.</div>
+        </div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">Especialista TI / Mesa de Ayuda</div><div class="ei-co">Supermercados Peruanos SA</div></div><div class="ei-date">May 2017 — Jun 2018</div></div>
+          <div class="ei-desc">Liderazgo del equipo de soporte. Gestion de SLA y tickets. VMs en Azure y AWS.</div>
+        </div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">Operador de DataCenter</div><div class="ei-co">ESYSTEM — Proyecto Grupo RPP</div></div><div class="ei-date">Abr 2016 — May 2017</div></div>
+          <div class="ei-desc">Servidores Windows y Linux. Azure AD, Exchange 2010, SQL Server. Backup y monitoreo PRTG/Nagios.</div>
+        </div>
+        <div class="ei">
+          <div class="ei-top"><div><div class="ei-role">Administrador de TI</div><div class="ei-co">ANCOR SA — Proyecto Movistar Peru</div></div><div class="ei-date">Ene 2012 — Abr 2016</div></div>
+          <div class="ei-desc">Servidores Microsoft y Linux on-premise y en nube. Peering y VPN. Coordinacion de proveedores.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICACIONES + FORMACION + IDIOMAS -->
+  <section id="skills" style="padding-top:40px">
+    <div class="section-eyebrow"><span class="plus">+</span> Credenciales</div>
+
+    <div class="bento stagger">
+
+      <div class="card c-5 reveal">
+        <div class="clabel">Certificaciones</div>
+        <div class="ci"><div><div class="ci-name">Cloud Practitioner</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
+        <div class="ci"><div><div class="ci-name">Solutions Architect Associate</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
+        <div class="ci"><div><div class="ci-name">DevOps Engineer Professional</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
+        <div class="ci"><div><div class="ci-name">AZ-104 Administrator</div><div class="ci-issuer">Microsoft</div></div><span class="ci-badge azure">Azure</span></div>
+        <div class="ci"><div><div class="ci-name">Associate Cloud Engineer</div><div class="ci-issuer">Google Cloud</div></div><span class="ci-badge gcp">GCP</span></div>
+        <div class="ci"><div><div class="ci-name">MCSA Windows Server 2016</div><div class="ci-issuer">Microsoft</div></div><span class="ci-badge ms">MS</span></div>
+        <div class="ci"><div><div class="ci-name">ITIL Foundation V4</div><div class="ci-issuer">Axelos</div></div><span class="ci-badge ms">ITIL</span></div>
+      </div>
+
+      <div class="card c-4 reveal">
+        <div class="clabel">Formacion</div>
+        <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Ing. Empresarial y de Sistemas</div><div class="ei-date">2020</div></div><div class="ei-co" style="margin-bottom:0">Univ. San Ignacio de Loyola</div></div>
+        <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Redes y Comunicaciones</div><div class="ei-date">2015–2018</div></div><div class="ei-co" style="margin-bottom:0">IST IDAT</div></div>
+        <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Ethical Hacking</div><div class="ei-date">2021</div></div><div class="ei-co" style="margin-bottom:0">Cibertec</div></div>
+        <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Administracion UTM Fortinet</div><div class="ei-date">2021</div></div><div class="ei-co" style="margin-bottom:0">Tecsup</div></div>
+        <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Especializacion RedHat Linux</div><div class="ei-date">2018</div></div><div class="ei-co" style="margin-bottom:0">IST IDAT</div></div>
+      </div>
+
+      <div class="card c-3 reveal">
+        <div class="clabel">Idiomas</div>
+        <div class="lb">
+          <div class="lb-top"><span class="lb-name">Espanol</span><span class="lb-lvl">nativo</span></div>
+          <div class="lb-bar"><div class="lb-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lb">
+          <div class="lb-top"><span class="lb-name">Ingles</span><span class="lb-lvl">B1</span></div>
+          <div class="lb-bar"><div class="lb-fill" style="width:55%"></div></div>
+        </div>
+        <div class="div"></div>
+        <div class="clabel">Ubicacion</div>
+        <div style="font-size:14px;font-weight:600">Santiago de Surco</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">Lima, Peru</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Remoto o presencial</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contacto">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:60px 40px;background:var(--dark);border-radius:24px">
+      <div>
+        <div style="font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px">Contacto</div>
+        <div style="font-size:32px;font-weight:700;letter-spacing:-.03em;color:#ede9e3;line-height:1.1">Listo para el<br>siguiente desafio<span style="color:var(--accent)">+</span></div>
+        <div style="font-size:13px;color:rgba(255,255,255,.35);margin-top:10px">Cloud Engineer / DevOps / SRE / Platform Engineer</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="mailto:waltereh412@gmail.com" class="btn" style="background:var(--accent);color:#fff">waltereh412@gmail.com</a>
+        <a href="https://linkedin.com/in/walterespinoza" target="_blank" class="btn btn-outline" style="border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.5)">LinkedIn</a>
       </div>
     </div>
-  </div>
+    <div style="text-align:center;padding:30px;font-size:11px;color:var(--muted);letter-spacing:.05em">
+      Walter Espinoza Huaman &nbsp;<span style="color:var(--accent)">+</span>&nbsp; Lima, Peru
+    </div>
+  </section>
 
-  <!-- 10. TRAYECTORIA ──── 8 cols -->
-  <div class="card c-8">
-    <div class="label">Trayectoria</div>
-    <div class="ei">
-      <div class="ei-top">
-        <div><div class="ei-role">Analista de Infraestructura</div><div class="ei-co">Grupo RPP</div></div>
-        <div class="ei-date">Ago 2021 — Nov 2022</div>
-      </div>
-      <div class="ei-desc">Multi-Cloud (AWS + Azure) para rpp.pe. Auto Scaling, CloudFront, CI/CD con Jenkins y GitLab. Serverless en Lambda y Azure Functions. New Relic y Datadog para observabilidad end-to-end.</div>
-    </div>
-    <div class="ei">
-      <div class="ei-top">
-        <div><div class="ei-role">Administrador de DataCenter</div><div class="ei-co">Grupo RPP</div></div>
-        <div class="ei-date">Jul 2018 — Ago 2021</div>
-      </div>
-      <div class="ei-desc">Entornos Microsoft y Linux on-premise y en nube. Active Directory, DNS, DHCP, M365. VMware ESXi, PRTG, Nagios y Datadog para control operativo 24/7.</div>
-    </div>
-    <div class="ei">
-      <div class="ei-top">
-        <div><div class="ei-role">Especialista TI / Mesa de Ayuda</div><div class="ei-co">Supermercados Peruanos SA</div></div>
-        <div class="ei-date">May 2017 — Jun 2018</div>
-      </div>
-      <div class="ei-desc">Liderazgo del equipo de soporte. Gestion de SLA y tickets. VMs en Azure y AWS.</div>
-    </div>
-    <div class="ei">
-      <div class="ei-top">
-        <div><div class="ei-role">Operador de DataCenter</div><div class="ei-co">ESYSTEM — Proyecto Grupo RPP</div></div>
-        <div class="ei-date">Abr 2016 — May 2017</div>
-      </div>
-      <div class="ei-desc">Servidores Windows y Linux. Azure AD, Exchange 2010, SQL Server. Backup y monitoreo PRTG/Nagios.</div>
-    </div>
-    <div class="ei">
-      <div class="ei-top">
-        <div><div class="ei-role">Administrador de TI</div><div class="ei-co">ANCOR SA — Proyecto Movistar Peru</div></div>
-        <div class="ei-date">Ene 2012 — Abr 2016</div>
-      </div>
-      <div class="ei-desc">Servidores Microsoft y Linux on-premise y en nube. Peering y VPN. Coordinacion de proveedores.</div>
-    </div>
-  </div>
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
 
-  <!-- 11. CERTIFICACIONES ─ 5 cols -->
-  <div class="card c-5">
-    <div class="label">Certificaciones</div>
-    <div class="ci"><div><div class="ci-name">Cloud Practitioner</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
-    <div class="ci"><div><div class="ci-name">Solutions Architect Associate</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
-    <div class="ci"><div><div class="ci-name">DevOps Engineer Professional</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
-    <div class="ci"><div><div class="ci-name">AZ-104 Administrator</div><div class="ci-issuer">Microsoft</div></div><span class="ci-badge azure">Azure</span></div>
-    <div class="ci"><div><div class="ci-name">Associate Cloud Engineer</div><div class="ci-issuer">Google Cloud</div></div><span class="ci-badge gcp">GCP</span></div>
-    <div class="ci"><div><div class="ci-name">MCSA Windows Server 2016</div><div class="ci-issuer">Microsoft</div></div><span class="ci-badge ms">MS</span></div>
-    <div class="ci"><div><div class="ci-name">ITIL Foundation V4</div><div class="ci-issuer">Axelos</div></div><span class="ci-badge ms">ITIL</span></div>
-  </div>
+    // Stagger cards on load
+    document.querySelectorAll('.stagger .card').forEach((card, i) => {
+      card.style.transitionDelay = (i * 0.06) + 's';
+      card.classList.add('reveal');
+      observer.observe(card);
+    });
 
-  <!-- 12. FORMACION ──────── 4 cols -->
-  <div class="card c-4">
-    <div class="label">Formacion</div>
-    <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Ing. Empresarial y de Sistemas</div><div class="ei-date">2020</div></div><div class="ei-co" style="margin-bottom:0">Universidad San Ignacio de Loyola</div></div>
-    <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Redes y Comunicaciones</div><div class="ei-date">2015–2018</div></div><div class="ei-co" style="margin-bottom:0">IST IDAT</div></div>
-    <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Ethical Hacking</div><div class="ei-date">2021</div></div><div class="ei-co" style="margin-bottom:0">Cibertec</div></div>
-    <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Administracion UTM Fortinet</div><div class="ei-date">2021</div></div><div class="ei-co" style="margin-bottom:0">Tecsup</div></div>
-    <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Especializacion RedHat Linux</div><div class="ei-date">2018</div></div><div class="ei-co" style="margin-bottom:0">IST IDAT</div></div>
-    <div class="ei"><div class="ei-top" style="margin-bottom:0"><div class="ei-role" style="font-size:12.5px">Especializacion Servidores Microsoft</div><div class="ei-date">2018</div></div><div class="ei-co" style="margin-bottom:0">IST IDAT</div></div>
-  </div>
+    // Smooth nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
 
-  <!-- 13. IDIOMAS + LOC ─── 3 cols -->
-  <div class="card c-3">
-    <div class="label">Idiomas</div>
-    <div class="lb">
-      <div class="lb-top"><span class="lb-name">Espanol</span><span class="lb-lvl">Nativo</span></div>
-      <div class="lb-bar"><div class="lb-fill" style="width:100%"></div></div>
-    </div>
-    <div class="lb">
-      <div class="lb-top"><span class="lb-name">Ingles</span><span class="lb-lvl">B1</span></div>
-      <div class="lb-bar"><div class="lb-fill" style="width:55%"></div></div>
-    </div>
-    <div class="div"></div>
-    <div class="label">Ubicacion</div>
-    <div style="font-size:14px;font-weight:600">Santiago de Surco, Lima</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:4px">Disponible remoto o presencial</div>
-  </div>
-
-  <!-- 14. CTA ────────────── 12 cols -->
-  <div class="card c-12" style="background:linear-gradient(135deg,#1a1228,#161616);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
-    <div>
-      <div style="font-size:22px;font-weight:800;letter-spacing:-.03em">Listo para el siguiente desafio.</div>
-      <div style="font-size:13px;color:var(--sub);margin-top:5px">Cloud Engineer / DevOps / SRE / Platform Engineer</div>
-    </div>
-    <div style="display:flex;gap:10px;flex-shrink:0">
-      <a href="mailto:waltereh412@gmail.com" class="btn btn-p">Contactar</a>
-      <a href="https://linkedin.com/in/walterespinoza" target="_blank" class="btn btn-s">LinkedIn</a>
-    </div>
-  </div>
-
-</div>
 </body>
 </html>
