@@ -558,6 +558,10 @@
       vertical-align: baseline;
       margin-left: 2px;
     }
+    @keyframes cur-blink {
+      0%,100% { opacity: 1; }
+      50%     { opacity: 0; }
+    }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
