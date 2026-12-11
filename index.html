@@ -525,6 +525,39 @@
     }
 
 
+    /* Nav typewriter */
+    .nav-tw {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 1.5px solid var(--accent);
+      display: inline-block;
+      vertical-align: middle;
+      animation: tw-type 3.5s steps(3, end) infinite,
+                 tw-blink .6s step-end infinite;
+    }
+    @keyframes tw-type {
+      0%   { width: 0ch; }
+      40%  { width: 3ch; }
+      70%  { width: 3ch; }
+      100% { width: 0ch; }
+    }
+    @keyframes tw-blink {
+      0%,100% { border-color: var(--accent); }
+      50%     { border-color: transparent; }
+    }
+    /* Hero cursor */
+    .hero-cursor {
+      font-family: 'DM Mono', monospace;
+      font-weight: 400;
+      color: var(--accent);
+      animation: cur-blink .8s step-end infinite;
+      font-size: .75em;
+      vertical-align: baseline;
+      margin-left: 2px;
+    }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
@@ -534,7 +567,7 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">WEH</div>
+    <div class="nav-logo">WEH <span class="nav-tw">&lt;/&gt;</span></div>
     <div class="nav-links">
       <a href="#experiencia">Experiencia</a>
       <a href="#skills">Skills</a>
@@ -573,7 +606,7 @@
 
     <h1 class="hero-name">
       Walter<br>
-      Espinoza<br>
+      Espinoza<span class="hero-cursor">_</span><br>
       Huaman
     </h1>
 
