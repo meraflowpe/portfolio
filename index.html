@@ -83,7 +83,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .hero-bg-text {
       position: absolute;
       top: 50%;
@@ -154,7 +153,6 @@
       gap: 7px;
     }
     .hero-contacts a:hover { color: var(--accent); }
-
     /* ── SECTION WRAPPER ────────────────── */
     section {
       padding: 56px 40px;
@@ -427,15 +425,117 @@
     @media (max-width: 900px) {
       nav { padding: 16px 20px; }
       .hero { padding: 0 20px 50px; }
-      section { padding: 60px 20px; }
+      section { padding: 48px 20px; }
       .bento { grid-template-columns: repeat(6, 1fr); }
       .c-8,.c-7,.c-5,.c-4,.c-3 { grid-column: span 6; }
       .c-6,.c-12 { grid-column: span 6; }
     }
-    @media (max-width: 540px) {
-      .hero-name { font-size: 48px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 16px; }
+      nav .nav-links a:last-child { display: none; }
+
+      .hero {
+        padding: 0 20px 44px;
+        min-height: 100svh;
+      }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 16px; }
+      nav .nav-links a:last-child { display: none; }
+
+      /* Hero en móvil: layout vertical, foto arriba como bloque */
+      .hero {
+        min-height: 100svh;
+        padding: 80px 20px 40px;
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      /* Foto: bloque fijo en la parte superior, no absoluto */
+      .hero-photo-wrap {
+        position: relative !important;
+        right: auto !important;
+        left: auto !important;
+        width: calc(100% + 40px) !important;
+        margin-left: -20px !important;
+        height: 52vw !important;
+        bottom: auto !important;
+        top: auto !important;
+        margin-bottom: 28px;
+        border-radius: 0 0 20px 20px;
+        overflow: hidden;
+      }
+      .hero-photo-wrap img {
+        object-position: 55% 15% !important;
+        opacity: 0.75 !important;
+        mix-blend-mode: normal !important;
+        filter: none !important;
+      }
+      /* Fade suave en los bordes */
+      .hero-photo-wrap > div:first-of-type {
+        display: none;
+      }
+
+      .hero-bg-text { display: none; }
+      .hero-eyebrow { margin-bottom: 10px; }
+      .hero-name { font-size: clamp(40px, 12vw, 64px); margin-bottom: 16px; }
+
+      .hero-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .hero-contacts {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+      .hero-contacts a,
+      .hero-contacts span { font-size: 13px; }
+
+      .hero-title { font-size: 14px; max-width: 100%; }
+
       .bento { grid-template-columns: 1fr; gap: 8px; }
       .c-12,.c-8,.c-7,.c-6,.c-5,.c-4,.c-3 { grid-column: span 1; }
+      .stat-n { font-size: 48px; }
+      .stats-grid { grid-template-columns: 1fr 1fr !important; }
+    }
+
+      .hero-bg-text { display: none; }
+
+      .hero-name { font-size: clamp(44px, 14vw, 70px); }
+
+      .hero-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .hero-contacts {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .hero-contacts a,
+      .hero-contacts span {
+        font-size: 13px;
+      }
+
+      .hero-title { font-size: 14px; max-width: 100%; }
+
+      .bento { grid-template-columns: 1fr; gap: 8px; }
+      .c-12,.c-8,.c-7,.c-6,.c-5,.c-4,.c-3 { grid-column: span 1; }
+
+      .stat-n { font-size: 48px; }
+
+      /* Stats 2x2 on mobile */
+      .stats-grid { grid-template-columns: 1fr 1fr !important; }
     }
 
     ::-webkit-scrollbar { width: 4px; }
@@ -460,10 +560,10 @@
     <div class="hero-bg-text">Cloud<br>Dev<br>Ops</div>
 
     <!-- Photo -->
-    <div style="
+    <div class="hero-photo-wrap" style="
       position:absolute;
-      right:-15%; top:0; bottom:0;
-      width:65%;
+      right:-20%; top:0; bottom:0;
+      width:70%;
       overflow:hidden;
       pointer-events:none;
     ">
@@ -472,13 +572,13 @@
           width:100%;
           height:100%;
           object-fit:cover;
-          object-position:30% top;
+          object-position:35% top;
           opacity:0.32;
           mix-blend-mode:multiply;
           filter:grayscale(15%) contrast(1.05);
         "
       />
-      <div style="position:absolute;inset:0;background:linear-gradient(to right, var(--bg) 0%, rgba(237,234,228,0.3) 18%, transparent 45%);"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to right, var(--bg) 0%, rgba(237,234,228,0.2) 15%, transparent 40%);"></div>
       <div style="position:absolute;inset:0;background:linear-gradient(to top, var(--bg) 0%, transparent 18%);"></div>
     </div>
 
@@ -510,7 +610,7 @@
         </a>
         <span>
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .18h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
-          933 311 132
+          926 781 328
         </span>
         <span>Santiago de Surco, Lima</span>
       </div>
@@ -553,7 +653,7 @@
       </div>
 
       <!-- STATS column -->
-      <div class="c-5" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="c-5 stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div class="card reveal">
           <div class="stat-n">10<span style="color:var(--accent)">+</span></div>
           <div class="stat-l">años de<br>experiencia</div>
