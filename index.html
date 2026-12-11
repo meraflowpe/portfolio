@@ -524,20 +524,17 @@
       .stats-grid { grid-template-columns: 1fr 1fr !important; }
     }
 
-    @keyframes diamond-spin {
-      0%   { transform: rotate(0deg) scale(1); }
-      50%  { transform: rotate(180deg) scale(1.2); }
-      100% { transform: rotate(360deg) scale(1); }
+    @keyframes star-pulse {
+      0%,100% { transform: scale(1) rotate(0deg); opacity:1; }
+      50%      { transform: scale(1.3) rotate(20deg); opacity:.85; }
     }
-    .diamond {
+    .star-dot {
       display: inline-block;
-      width: 14px; height: 14px;
-      background: var(--accent);
-      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-      animation: diamond-spin 3s ease-in-out infinite;
       vertical-align: middle;
-      margin-left: 2px;
+      animation: star-pulse 2.5s ease-in-out infinite;
     }
+    .nav-logo .star-dot { margin-left: 3px; }
+    .hero-name .star-dot { margin-left: 6px; vertical-align: baseline; }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
@@ -547,7 +544,7 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">WEH<span class="diamond"></span></div>
+    <div class="nav-logo">WEH<span class="star-dot"><svg width="10" height="10" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 0 C25 0 27 20 25 25 C23 20 25 0 25 0Z" fill="#e85d26"/><path d="M50 25 C50 25 30 27 25 25 C30 23 50 25 50 25Z" fill="#e85d26"/><path d="M25 50 C25 50 23 30 25 25 C27 30 25 50 25 50Z" fill="#e85d26"/><path d="M0 25 C0 25 20 23 25 25 C20 27 0 25 0 25Z" fill="#e85d26"/></svg></span></div>
     <div class="nav-links">
       <a href="#experiencia">Experiencia</a>
       <a href="#skills">Skills</a>
@@ -586,7 +583,7 @@
 
     <h1 class="hero-name">
       Walter<br>
-      Espinoza<span class="diamond" style="width:48px;height:48px;margin-left:8px"></span><br>
+      Espinoza<span class="star-dot" style="margin-left:10px"><svg width="52" height="52" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 0 C25 0 27 20 25 25 C23 20 25 0 25 0Z" fill="#e85d26"/><path d="M50 25 C50 25 30 27 25 25 C30 23 50 25 50 25Z" fill="#e85d26"/><path d="M25 50 C25 50 23 30 25 25 C27 30 25 50 25 50Z" fill="#e85d26"/><path d="M0 25 C0 25 20 23 25 25 C20 27 0 25 0 25Z" fill="#e85d26"/></svg></span><br>
       Huaman
     </h1>
 
